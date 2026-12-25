@@ -1,0 +1,21 @@
+# ロボットの正式な値。未確定は null のままにする(推測で埋めない)。
+# owner : hardware(Windows) / software(Linux) / both
+# status: tbd(未定) / proposed(案) / confirmed(人が確認済み)
+
+robot:
+  name: catchrobo27
+  size_limit_mm: {value: null, owner: both, status: tbd, source: null}     # ルールブックで確認 [x, y, z]
+  mass_limit_kg: {value: null, owner: both, status: tbd, source: null}     # ルールブックで確認
+
+# 関節が決まったら、下の例をコピーして joints に追加する。
+joints: {}
+# joints:
+#   joint1:
+#     motor_model:   {value: null, owner: both,     status: tbd, source: null}
+#     motor_id:      {value: null, owner: software, status: tbd, source: null}
+#     gear_ratio:    {value: null, owner: hardware, status: tbd, source: null}  # モーター回転数 / 関節回転数
+#     range_deg:     {value: null, owner: hardware, status: tbd, source: null}  # [最小, 最大]
+#     direction:     {value: null, owner: software, status: tbd, source: null}  # 1 または -1
+#     max_torque_nm: {value: null, owner: hardware, status: tbd, source: null}  # 関節側
+#     max_speed_rpm: {value: null, owner: hardware, status: tbd, source: null}  # 関節側
+#     mass_kg:       {value: null, owner: hardware, status: tbd, source: null}

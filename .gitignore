@@ -1,0 +1,17 @@
+# ROS 2 / PlatformIO / Python
+build/
+install/
+log/
+.pio/
+__pycache__/
+*.pyc
+# CAD一時ファイル
+*.bak
+*.lck
+# 個人設定・秘密情報
+.claude/settings.local.json
+.env
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
