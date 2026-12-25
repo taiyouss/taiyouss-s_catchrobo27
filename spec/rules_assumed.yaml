@@ -1,0 +1,57 @@
+# 第17回(2027年)のルールが出るまでの「仮の前提」。正式な値ではない。
+# 正式な値は robot.yaml に書く。このファイルの値で実機を動かさない。
+#
+# basis : official_2027(第17回の公式発表) / previous(第16回の値) / guess(推測)
+# 更新方法:
+#   1. ルールブック・図面・Q&A が出たら、該当する項目の value, basis, source, checked を直す。
+#   2. robot.yaml に項目があるもの(サイズ・質量の制限)は、値を robot.yaml へ移す。
+#   3. robot.yaml の status を confirmed にするのは、人が確認した後だけ。
+
+sources:
+  site:       https://catchrobo.net/
+  rulebook16: https://catchrobo.net/iz/uploads/files/rulebook_vol16_260825.pdf
+  outline16:  https://catchrobo.net/assets/pdf/rule-16.pdf
+  faq16:      https://catchrobo.net/iz/uploads/files/faq_260904.pdf
+  field16:    https://catchrobo.net/iz/uploads/files/field_vol16_260828.zip  # STEP から読み取り
+  ramune:     https://www.morinaga.co.jp/okashiprint/product/ramune/
+
+checked: 2026-12-25
+
+event:
+  date:  {value: 2027-09-26, basis: official_2027, source: site}
+  venue: {value: 国立京都国際会館イベントホール, basis: official_2027, source: site}
+
+work:
+  product:         {value: 森永ラムネ(ボトル型), basis: official_2027, source: site}
+  content_g:       {value: 29, basis: guess, source: ramune}              # 公式には容量の発表なし
+  size_mm:         {value: [32, 32, 110], basis: guess, source: ramune}   # 印刷用商品の値。市販品は実測が必要
+  mass_kg:         {value: 0.040, basis: guess, source: null}             # 中身 29 g + 容器
+  own_count:       {value: 18, basis: previous, source: rulebook16}       # 6本 x 3列
+  common_count:    {value: 6, basis: previous, source: rulebook16}
+  pitch_mm:        {value: [200, 200], basis: previous, source: field16}
+  own_orientation: {value: V型治具に横置き。操縦者から底面が見える向き, basis: previous, source: rulebook16}
+  common_orientation: {value: V型治具に横置き。ふたの向きは交互, basis: previous, source: rulebook16}
+
+match:
+  time_s:         {value: 180, basis: previous, source: rulebook16}
+  setting_time_s: {value: 180, basis: previous, source: rulebook16}
+  point_per_work: {value: 1, basis: previous, source: rulebook16}
+  bonus_per_box:  {value: 5, basis: previous, source: rulebook16}         # ふたを上にして、ちょうど6本
+  penalty_per_damaged_or_floor_work: {value: -1, basis: previous, source: rulebook16}
+
+robot_limits:
+  mass_kg:            {value: 16, basis: previous, source: rulebook16}    # バッテリー、無線コントローラ、エアタンクを除く
+  setting_area_depth_mm: {value: 1200, basis: previous, source: faq16}    # 開始後の大きさの上限はなし
+  height_guide_mm:    {value: 1700, basis: previous, source: rulebook16}  # ロボットベースから。目安
+  voltage_v:          {value: 24, basis: previous, source: rulebook16}
+  air_pressure_mpa:   {value: 0.6, basis: previous, source: rulebook16}
+
+field:
+  robot_base_mm:        {value: [322, 700], basis: previous, source: field16}
+  table_mm:             {value: [1350, 1350], basis: previous, source: field16}
+  table_height_mm:      {value: 520, basis: previous, source: field16}
+  roof_half_width_mm:   {value: 250, basis: previous, source: field16}    # 中央から左右
+  roof_clearance_mm:    {value: 450, basis: previous, source: field16}    # 台から屋根の枠の下まで
+  box_count:            {value: 4, basis: previous, source: rulebook16}
+  box_outer_mm:         {value: [148, 265, 150], basis: previous, source: field16}  # 最後は高さ
+  box_pitch_mm:         {value: 150, basis: previous, source: field16}
